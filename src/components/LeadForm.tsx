@@ -170,7 +170,7 @@ export function LeadForm({ page, procedures }: { page: PageKey; procedures: stri
         <Err k="period" />
       </fieldset>
 
-      <button type="submit" className="btn btn--solid btn--block" disabled={status === 'loading'} aria-busy={status === 'loading'}>
+      <button type="submit" data-wa-conversion className="btn btn--solid btn--block" disabled={status === 'loading'} aria-busy={status === 'loading'}>
         {status === 'loading' ? <span className="spinner" aria-hidden="true" /> : null}
         {status === 'loading' ? 'Abrindo o WhatsApp…' : hasWhatsapp() ? 'Continuar no WhatsApp' : 'Solicitar avaliação'}
         {status !== 'loading' && <ArrowIcon />}
