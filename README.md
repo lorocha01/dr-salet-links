@@ -36,6 +36,8 @@ Recepção: +55 51 9365-8237 (`555193658237`), padrão em `src/config/site.ts`; 
 
 ## Rastreamento
 
+**Tag do Google (Google Ads `AW-18472937403`) em todas as páginas**, injetada no `<head>` de cada HTML no build por `vite.config.ts` (não editar nos HTMLs). Ela entra com o modo de consentimento em "negado" e é liberada quando o visitante aceita os cookies no banner. Todo clique em link de WhatsApp (`wa.me`) e no botão do formulário (`data-wa-conversion`) dispara a conversão `AW-18472937403/ZfeICPu70skdELvPyuhE`.
+
 Na página de links, cada clique dispara `link_click` com `link_destination`. Nas landing pages, cliques no WhatsApp e envios do formulário disparam as conversões `CONV-WHATSAPP-*` e `CONV-FORM-*`. GA4, Google Ads e Meta Pixel só carregam após o consentimento (banner LGPD) e somente se os IDs estiverem configurados.
 
 ## Pendências

@@ -52,6 +52,14 @@ let loaded = { google: false, meta: false };
 
 export function applyConsent(state: ConsentState | null) {
   if (!state) return;
+  // A tag do Google (Google Ads) já está no <head> de todas as páginas com consentimento "negado"
+  // (ver vite.config.ts); aqui ela recebe a escolha do visitante, inclusive quando ele volta atrás.
+  window.gtag?.('consent', 'update', {
+    analytics_storage: state.analytics ? 'granted' : 'denied',
+    ad_storage: state.marketing ? 'granted' : 'denied',
+    ad_user_data: state.marketing ? 'granted' : 'denied',
+    ad_personalization: 'denied',
+  });
   const needsGoogle = (state.analytics && tracking.ga4Id) || (state.marketing && tracking.googleAdsId);
   if (needsGoogle && !loaded.google) loadGoogle(state);
   if (state.marketing && tracking.metaPixelId && !loaded.meta) loadMeta();
@@ -67,18 +75,22 @@ function loadScript(src: string) {
 function loadGoogle(state: ConsentState) {
   loaded.google = true;
   const firstId = tracking.ga4Id ?? tracking.googleAdsId!;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() { window.dataLayer!.push(arguments); };
-  window.gtag('consent', 'default', {
-    analytics_storage: state.analytics ? 'granted' : 'denied',
-    ad_storage: state.marketing ? 'granted' : 'denied',
-    ad_user_data: state.marketing ? 'granted' : 'denied',
-    ad_personalization: 'denied',
-  });
-  window.gtag('js', new Date());
-  if (tracking.ga4Id && state.analytics) window.gtag('config', tracking.ga4Id, { anonymize_ip: true });
-  if (tracking.googleAdsId && state.marketing) window.gtag('config', tracking.googleAdsId);
-  loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(firstId)}`);
+  // Sem a tag do <head> (não deveria acontecer), carrega a biblioteca aqui.
+  const hasHeadTag = Boolean(window.gtag);
+  if (!hasHeadTag) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer!.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: state.analytics ? 'granted' : 'denied',
+      ad_storage: state.marketing ? 'granted' : 'denied',
+      ad_user_data: state.marketing ? 'granted' : 'denied',
+      ad_personalization: 'denied',
+    });
+    window.gtag('js', new Date());
+  }
+  if (tracking.ga4Id && state.analytics) window.gtag!('config', tracking.ga4Id, { anonymize_ip: true });
+  if (tracking.googleAdsId && state.marketing) window.gtag!('config', tracking.googleAdsId);
+  if (!hasHeadTag) loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(firstId)}`);
 }
 
 function loadMeta() {

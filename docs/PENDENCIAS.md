@@ -23,7 +23,7 @@ Nada abaixo foi inventado no site: cada item está oculto, como placeholder ou c
 
 ## Rastreamento (preparado, inativo)
 - [ ] GA4: `VITE_GA4_ID`
-- [ ] Google Ads: `VITE_GADS_ID` + um rótulo por conversão (`VITE_GADS_LABEL_*`)
+- [x] Google Ads: tag `AW-18472937403` e conversão de clique no WhatsApp em todas as páginas (`vite.config.ts`). As variáveis `VITE_GADS_*` ficam vazias para não duplicar essa conversão.
 - [ ] Meta Pixel: `VITE_META_PIXEL_ID`
 - [ ] API de Conversões da Meta: requer backend (função serverless) com o token guardado no servidor. O front já envia `eventID` para deduplicação.
 
